@@ -1,0 +1,37 @@
+# #30DayMapChallenge 2025 - Consolidated Python Requirements
+# Install with: pip install -r requirements.txt
+
+# Core Geospatial
+geopandas>=0.14.0
+shapely>=2.0.0
+pyproj>=3.6.0
+
+# Data Processing
+pandas>=2.0.0
+numpy>=1.24.0
+
+# Visualization
+folium>=0.15.0
+matplotlib>=3.7.0
+
+# Database (Day 17)
+duckdb>=0.9.0
+
+# GPU Visualization (Day 17)
+lonboard>=0.9.0
+
+# Astronomy/Satellites (Day 18)
+skyfield>=1.46
+sgp4>=2.22
+
+# HTTP/API
+requests>=2.31.0
+
+# Jupyter
+jupyter>=1.0.0
+jupyterlab>=4.0.0
+ipywidgets>=8.0.0
+
+# Utilities
+tqdm>=4.65.0
+

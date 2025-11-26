@@ -1,0 +1,30 @@
+# Day 18: Out of This World - Real-Time Satellite Orbit Visualization
+# Requirements for satellite tracking and visualization
+
+# Core dependencies
+skyfield==1.49
+folium==0.17.0
+branca==0.7.1
+
+# Data processing
+pandas==2.2.0
+numpy==1.26.0
+geopandas==0.14.0
+pyarrow==15.0.0
+
+# Geospatial utilities
+shapely==2.0.2
+ephem==4.1.5
+
+# Visualization and export
+plotly==5.24.0
+matplotlib==3.8.0
+
+# API and data fetching
+requests==2.31.0
+python-dateutil==2.8.2
+
+# Jupyter environment
+jupyter==1.0.0
+ipywidgets==8.1.0
+ipykernel==6.29.0

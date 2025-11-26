@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    
+        <script>
+            L_NO_TOUCH = false;
+            L_DISABLE_3D = false;
+        </script>
+    
+    <style>html, body {width: 100%;height: 100%;margin: 0;padding: 0;}</style>
+    <style>#map {position:absolute;top:0;bottom:0;right:0;left:0;}</style>
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_078ac0b234d069607c7bcc89adfb3a11 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+        
+</head>
+<body>
+    
+    
+<div style="position: fixed; 
+            bottom: 50px; right: 50px; width: 250px; height: auto; 
+            background-color: white; border:2px solid grey; z-index:9999; 
+            font-size:12px; padding: 10px; border-radius: 5px;">
+    <b>ISS Real-Time Tracker</b><br><br>
+    <i style="background:#e74c3c; width: 12px; height: 12px; display: inline-block; border-radius: 50%;"></i> Current Position<br>
+    <i style="background:#3498db; width: 30px; height: 3px; display: inline-block; margin-right: 5px;"></i> Ground Track<br>
+    <i style="background:#3498db; width: 8px; height: 8px; display: inline-block; border-radius: 50%; margin-right: 5px;"></i> Time Markers<br><br>
+    <small><b>Note:</b> Ground track shows the next 3 orbits (180 min)<br>
+    Time markers every 30 minutes<br>
+    Data: Real-time API + CelesTrak TLE<br>
+    Updated: 2025-11-25 02:28 UTC</small>
+</div>
+    
+<div style="position: fixed; 
+            top: 10px; left: 50px; width: 400px; 
+            background-color: white; border:2px solid grey; z-index:9999; 
+            font-size:14px; padding: 10px; border-radius: 5px; font-weight: bold;">
+    International Space Station (ISS) Tracker<br>
+    <small style="font-weight: normal;">Day 18: #30DayMapChallenge - Out of This World</small>
+</div>
+    
+            <div class="folium-map" id="map_078ac0b234d069607c7bcc89adfb3a11" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_078ac0b234d069607c7bcc89adfb3a11 = L.map(
+                "map_078ac0b234d069607c7bcc89adfb3a11",
+                {
+                    center: [-41.120488735552, -8.2583390291881],
+                    crs: L.CRS.EPSG3857,
+                    maxBounds: [[-90, -180], [90, 180]],
+                    zoom: 4,
+                    zoomControl: true,
+                    preferCanvas: true,
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_5d7afb341c512d2d42226a6af2219614 = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {"attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors", "detectRetina": false, "maxNativeZoom": 19, "maxZoom": 19, "minZoom": 0, "noWrap": false, "opacity": 1, "subdomains": "abc", "tms": false}
+            );
+        
+    
+            tile_layer_5d7afb341c512d2d42226a6af2219614.addTo(map_078ac0b234d069607c7bcc89adfb3a11);
+        
+    
+            var poly_line_d8135fe6a1ab3a888d179aaff6a1a486 = L.polyline(
+                [[-41.11238794852582, -8.270462679275456], [-45.18455123122211, 0.22904230382224594], [-48.44474318298346, 9.953455532495477], [-50.68599980270788, 20.83412291927714], [-51.72655415681083, 32.52812979732925], [-51.46830796549684, 44.430999722862516], [-49.937001467747876, 55.861423037101694], [-47.271139721259296, 66.30602504901381], [-43.669323251572656, 75.53814219499229], [-39.33551045625951, 83.57337378169905], [-34.447422512571016, 90.56080906135792], [-29.147525100482852, 96.69441230590924], [-23.546183455097363, 102.16532100303009], [-17.728780187925384, 107.14395689462883], [-11.76287572519122, 111.77764519344112], [-5.704191931218728, 116.19470585909592], [0.3986204131407655, 120.51067669072255], [6.500075586314762, 124.83499031124823], [12.554362411340687, 129.27766377871927], [18.511814392538508, 133.9560108840808], [24.314883245647255, 139.00135601158422], [29.8931679978859, 144.56518792647793], [35.15716545257996, 150.82277750767165], [39.99088159768313, 157.9692934712353], [44.24482204506314, 166.198350171519], [47.733925256098956, 175.6478630418203], [50.24949818429466, -173.69590123722102], [51.59543343778075, -162.10659283029887], [51.646153421714764, -150.14285004964452], [50.39622814441424, -138.49954320130925], [47.96270058635967, -127.75405763727963], [44.53808525165816, -118.2038343502535], [40.33163618258109, -109.87969624398681], [35.53098053755384, -102.65176334132548], [30.288552413405192, -96.32828120885858], [24.72291549643089, -90.71301057411388], [18.925587054636967, -85.6286925224951], [12.968471655937753, -80.92187906319495], [6.910212665762555, -76.45966868434121], [0.8012542010709176, -72.12364230881491], [-5.312071450541569, -67.80314512486292], [-11.383985177318054, -63.38854957004707], [-17.365771909791984, -58.76454467788492], [-23.20190421030459, -53.80343585806213], [-28.82532989176802, -48.35885847399227], [-34.151559040703134, -42.26149094733101], [-39.07155606396371, -35.32092293044193], [-43.4445658340617, -27.342427406148115], [-47.09460978111731, -18.172749342157427], [-49.81863328258679, -7.786676281884684], [-51.41677790265547, 3.603737281788975], [-51.74628465949886, 15.498563382159213], [-50.77522981395335, 27.21956249977456], [-48.5963253015685, 38.15247843387943], [-45.38875719749692, 47.93918381612471], [-41.35959744429977, 56.49882270270221], [-36.700596938527994, 63.9338400972859], [-31.57014621730528, 70.42630953156349], [-26.09224592570905, 76.172260240698], [-20.362563004636765, 81.35236154423283], [-14.455840626088373, 86.12404652921072], [-8.432459746052684, 90.62346591418891], [-2.3437213940081176, 94.97107865359577], [3.763913678486526, 99.27822976790155], [9.845204187835494, 103.65384711349672], [15.852672404033536, 108.21113431010835], [21.732857425064974, 113.07430671246533], [27.42182077764814, 118.3851294088985], [32.83949508450783, 124.30806267116733], [37.88273133530735, 131.03063867345895], [42.41778331434659, 138.75153379008148], [46.2751811030782, 147.64307215255917], [49.2539969730797, 157.77371140349337], [51.146249768415146, 168.99744477359718], [51.787047252533064, -179.12357437340108], [51.113245182091674, -167.25227126009923], [49.19036333252875, -156.0486446541754], [46.184627728043885, -145.94408059787023], [42.304138362494776, -137.07864480375585], [37.749224850188725, -129.38039931183695], [32.68858112205011, -122.67570924839727], [27.255298275375228, -116.76579436132263], [21.552087171438185, -111.46347897080177], [15.658791977240783, -106.60471793240622], [9.639310788949851, -102.04804358132436], [3.5472149118780334, -97.66935256497517], [-2.5697782245575342, -93.35534074291691], [-8.66606597246361, -88.99674869717406], [-14.694696653047817, -84.48164764041756], [-20.60372346712599, -79.68872239346882], [-26.331920814841688, -74.48069706507947]],
+                {"bubblingMouseEvents": true, "color": "#3498db", "dashArray": "5, 5", "dashOffset": null, "fill": false, "fillColor": "#3498db", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(map_078ac0b234d069607c7bcc89adfb3a11);
+        
+    
+        var popup_4a9ed4aa7323f04af4ce1f3dd48c4602 = L.popup({"maxWidth": "100%"});
+
+        
+            
+                var html_bc2f744cbea89c6d2c446455e51cf2b8 = $(`<div id="html_bc2f744cbea89c6d2c446455e51cf2b8" style="width: 100.0%; height: 100.0%;">ISS Ground Track (next 180 minutes)</div>`)[0];
+                popup_4a9ed4aa7323f04af4ce1f3dd48c4602.setContent(html_bc2f744cbea89c6d2c446455e51cf2b8);
+            
+        
+
+        poly_line_d8135fe6a1ab3a888d179aaff6a1a486.bindPopup(popup_4a9ed4aa7323f04af4ce1f3dd48c4602)
+        ;
+
+        
+    
+    
+            var circle_marker_acd60e910f98687c6cfbf03319dc765a = L.circleMarker(
+                [-41.11238794852582, -8.270462679275456],
+                {"bubblingMouseEvents": true, "color": "#2c3e50", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3498db", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(map_078ac0b234d069607c7bcc89adfb3a11);
+        
+    
+        var popup_dc4ba46733fed547a0b955304c49302b = L.popup({"maxWidth": "100%"});
+
+        
+            
+                var html_efc19175dc81545a40d0859dc6672301 = $(`<div id="html_efc19175dc81545a40d0859dc6672301" style="width: 100.0%; height: 100.0%;">02:28 UTC<br>Altitude: 432 km</div>`)[0];
+                popup_dc4ba46733fed547a0b955304c49302b.setContent(html_efc19175dc81545a40d0859dc6672301);
+            
+        
+
+        circle_marker_acd60e910f98687c6cfbf03319dc765a.bindPopup(popup_dc4ba46733fed547a0b955304c49302b)
+        ;
+
+        
+    
+    
+            var marker_b0240e70c5053de85da6bfa86a552ef8 = L.marker(
+                [-41.11238794852582, -8.270462679275456],
+                {}
+            ).addTo(map_078ac0b234d069607c7bcc89adfb3a11);
+        
+    
+            var div_icon_6b9dd8fc7903d48451c49d62ef4cc27c = L.divIcon({"className": "empty", "html": "\u003cdiv style=\"font-size: 10px; color: #2c3e50; font-weight: bold;\n                                                background: white; padding: 2px 5px; border-radius: 3px;\"\u003e02:28 UTC\u003c/div\u003e"});
+            marker_b0240e70c5053de85da6bfa86a552ef8.setIcon(div_icon_6b9dd8fc7903d48451c49d62ef4cc27c);
+        
+    
+        var popup_b734f5eac156cea84e6de15575f44fd5 = L.popup({"maxWidth": "100%"});
+
+        
+            
+                var html_50581b62e70d2149e7c720220623625a = $(`<div id="html_50581b62e70d2149e7c720220623625a" style="width: 100.0%; height: 100.0%;">02:28 UTC</div>`)[0];
+                popup_b734f5eac156cea84e6de15575f44fd5.setContent(html_50581b62e70d2149e7c720220623625a);
+            
+        
+
+        marker_b0240e70c5053de85da6bfa86a552ef8.bindPopup(popup_b734f5eac156cea84e6de15575f44fd5)
+        ;
+
+        
+    
+    
+            var circle_marker_d4664eafd532666e5fbda16fe73a8c84 = L.circleMarker(
+                [-5.704191931218728, 116.19470585909592],
+                {"bubblingMouseEvents": true, "color": "#2c3e50", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3498db", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(map_078ac0b234d069607c7bcc89adfb3a11);
+        
+    
+        var popup_1068b684ca3c62d527cc90cc38d36074 = L.popup({"maxWidth": "100%"});
+
+        
+            
+                var html_fd9d4a7294cd81720d13ebf4a2905963 = $(`<div id="html_fd9d4a7294cd81720d13ebf4a2905963" style="width: 100.0%; height: 100.0%;">02:58 UTC<br>Altitude: 424 km</div>`)[0];
+                popup_1068b684ca3c62d527cc90cc38d36074.setContent(html_fd9d4a7294cd81720d13ebf4a2905963);
+            
+        
+
+        circle_marker_d4664eafd532666e5fbda16fe73a8c84.bindPopup(popup_1068b684ca3c62d527cc90cc38d36074)
+        ;
+
+        
+    
+    
+            var marker_f2a3266637a861c86895721fe11e93d4 = L.marker(
+                [-5.704191931218728, 116.19470585909592],
+                {}
+            ).addTo(map_078ac0b234d069607c7bcc89adfb3a11);
+        
+    
+            var div_icon_3c67a492b5639e55c8c3da36a2c922f5 = L.divIcon({"className": "empty", "html": "\u003cdiv style=\"font-size: 10px; color: #2c3e50; font-weight: bold;\n                                                background: white; padding: 2px 5px; border-radius: 3px;\"\u003e02:58 UTC\u003c/div\u003e"});
+            marker_f2a3266637a861c86895721fe11e93d4.setIcon(div_icon_3c67a492b5639e55c8c3da36a2c922f5);
+        
+    
+        var popup_ed8f6dae9a3c20d3a37073b8d7b8e28d = L.popup({"maxWidth": "100%"});
+
+        
+            
+                var html_3abf3581749bce70c6886eb721af5c4c = $(`<div id="html_3abf3581749bce70c6886eb721af5c4c" style="width: 100.0%; height: 100.0%;">02:58 UTC</div>`)[0];
+                popup_ed8f6dae9a3c20d3a37073b8d7b8e28d.setContent(html_3abf3581749bce70c6886eb721af5c4c);
+            
+        
+
+        marker_f2a3266637a861c86895721fe11e93d4.bindPopup(popup_ed8f6dae9a3c20d3a37073b8d7b8e28d)
+        ;
+
+        
+    
+    
+            var circle_marker_be3baefd305c3e446ebc963828b25998 = L.circleMarker(
+                [47.96270058635967, -127.75405763727963],
+                {"bubblingMouseEvents": true, "color": "#2c3e50", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3498db", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(map_078ac0b234d069607c7bcc89adfb3a11);
+        
+    
+        var popup_bab32904075624bc8486cf4f7c827520 = L.popup({"maxWidth": "100%"});
+
+        
+            
+                var html_f2e85c0f4c56a0698fb1b82bece9b654 = $(`<div id="html_f2e85c0f4c56a0698fb1b82bece9b654" style="width: 100.0%; height: 100.0%;">03:28 UTC<br>Altitude: 423 km</div>`)[0];
+                popup_bab32904075624bc8486cf4f7c827520.setContent(html_f2e85c0f4c56a0698fb1b82bece9b654);
+            
+        
+
+        circle_marker_be3baefd305c3e446ebc963828b25998.bindPopup(popup_bab32904075624bc8486cf4f7c827520)
+        ;
+
+        
+    
+    
+            var marker_f031cc5faa51a0130999ac3e1ca83159 = L.marker(
+                [47.96270058635967, -127.75405763727963],
+                {}
+            ).addTo(map_078ac0b234d069607c7bcc89adfb3a11);
+        
+    
+            var div_icon_b15485dc8c473967f48ca0cae63e2615 = L.divIcon({"className": "empty", "html": "\u003cdiv style=\"font-size: 10px; color: #2c3e50; font-weight: bold;\n                                                background: white; padding: 2px 5px; border-radius: 3px;\"\u003e03:28 UTC\u003c/div\u003e"});
+            marker_f031cc5faa51a0130999ac3e1ca83159.setIcon(div_icon_b15485dc8c473967f48ca0cae63e2615);
+        
+    
+        var popup_8654975878050c6943bd96677afefee7 = L.popup({"maxWidth": "100%"});
+
+        
+            
+                var html_282c55b46f108d6d97537f0c685550ea = $(`<div id="html_282c55b46f108d6d97537f0c685550ea" style="width: 100.0%; height: 100.0%;">03:28 UTC</div>`)[0];
+                popup_8654975878050c6943bd96677afefee7.setContent(html_282c55b46f108d6d97537f0c685550ea);
+            
+        
+
+        marker_f031cc5faa51a0130999ac3e1ca83159.bindPopup(popup_8654975878050c6943bd96677afefee7)
+        ;
+
+        
+    
+    
+            var circle_marker_c2f5f5422462b9b2cada9dac8cd4265a = L.circleMarker(
+                [-34.151559040703134, -42.26149094733101],
+                {"bubblingMouseEvents": true, "color": "#2c3e50", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3498db", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(map_078ac0b234d069607c7bcc89adfb3a11);
+        
+    
+        var popup_1f342580cbf983a7f479cd911e76b8bf = L.popup({"maxWidth": "100%"});
+
+        
+            
+                var html_d440f9723cc7ab1a183402b43b377ce5 = $(`<div id="html_d440f9723cc7ab1a183402b43b377ce5" style="width: 100.0%; height: 100.0%;">03:58 UTC<br>Altitude: 429 km</div>`)[0];
+                popup_1f342580cbf983a7f479cd911e76b8bf.setContent(html_d440f9723cc7ab1a183402b43b377ce5);
+            
+        
+
+        circle_marker_c2f5f5422462b9b2cada9dac8cd4265a.bindPopup(popup_1f342580cbf983a7f479cd911e76b8bf)
+        ;
+
+        
+    
+    
+            var marker_65ad5c467ce1207486528a7f7b9d99a0 = L.marker(
+                [-34.151559040703134, -42.26149094733101],
+                {}
+            ).addTo(map_078ac0b234d069607c7bcc89adfb3a11);
+        
+    
+            var div_icon_b859268e2d02fd76658797ea01109cb4 = L.divIcon({"className": "empty", "html": "\u003cdiv style=\"font-size: 10px; color: #2c3e50; font-weight: bold;\n                                                background: white; padding: 2px 5px; border-radius: 3px;\"\u003e03:58 UTC\u003c/div\u003e"});
+            marker_65ad5c467ce1207486528a7f7b9d99a0.setIcon(div_icon_b859268e2d02fd76658797ea01109cb4);
+        
+    
+        var popup_b1beb7ec73708d4f0fec738962faac48 = L.popup({"maxWidth": "100%"});
+
+        
+            
+                var html_f2fce34558ef696e76f179eef69787e4 = $(`<div id="html_f2fce34558ef696e76f179eef69787e4" style="width: 100.0%; height: 100.0%;">03:58 UTC</div>`)[0];
+                popup_b1beb7ec73708d4f0fec738962faac48.setContent(html_f2fce34558ef696e76f179eef69787e4);
+            
+        
+
+        marker_65ad5c467ce1207486528a7f7b9d99a0.bindPopup(popup_b1beb7ec73708d4f0fec738962faac48)
+        ;
+
+        
+    
+    
+            var circle_marker_25e66cfa837f58e4a61efab0499c316b = L.circleMarker(
+                [-14.455840626088373, 86.12404652921072],
+                {"bubblingMouseEvents": true, "color": "#2c3e50", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3498db", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(map_078ac0b234d069607c7bcc89adfb3a11);
+        
+    
+        var popup_68afed0feff53112adbb155372ebe336 = L.popup({"maxWidth": "100%"});
+
+        
+            
+                var html_90745ee865aaeb109863d755ec3f51cb = $(`<div id="html_90745ee865aaeb109863d755ec3f51cb" style="width: 100.0%; height: 100.0%;">04:28 UTC<br>Altitude: 426 km</div>`)[0];
+                popup_68afed0feff53112adbb155372ebe336.setContent(html_90745ee865aaeb109863d755ec3f51cb);
+            
+        
+
+        circle_marker_25e66cfa837f58e4a61efab0499c316b.bindPopup(popup_68afed0feff53112adbb155372ebe336)
+        ;
+
+        
+    
+    
+            var marker_5a54dfface30bffa49ff03c8a4d9dd04 = L.marker(
+                [-14.455840626088373, 86.12404652921072],
+                {}
+            ).addTo(map_078ac0b234d069607c7bcc89adfb3a11);
+        
+    
+            var div_icon_92a9d3960acfa0142d2d3e1f4f90810a = L.divIcon({"className": "empty", "html": "\u003cdiv style=\"font-size: 10px; color: #2c3e50; font-weight: bold;\n                                                background: white; padding: 2px 5px; border-radius: 3px;\"\u003e04:28 UTC\u003c/div\u003e"});
+            marker_5a54dfface30bffa49ff03c8a4d9dd04.setIcon(div_icon_92a9d3960acfa0142d2d3e1f4f90810a);
+        
+    
+        var popup_73b0df331d0bff2637d3597a1691d3d2 = L.popup({"maxWidth": "100%"});
+
+        
+            
+                var html_3b24c40344b0c2761195c4d101f37867 = $(`<div id="html_3b24c40344b0c2761195c4d101f37867" style="width: 100.0%; height: 100.0%;">04:28 UTC</div>`)[0];
+                popup_73b0df331d0bff2637d3597a1691d3d2.setContent(html_3b24c40344b0c2761195c4d101f37867);
+            
+        
+
+        marker_5a54dfface30bffa49ff03c8a4d9dd04.bindPopup(popup_73b0df331d0bff2637d3597a1691d3d2)
+        ;
+
+        
+    
+    
+            var circle_marker_519cc4d7714b69331c538874578af7be = L.circleMarker(
+                [51.113245182091674, -167.25227126009923],
+                {"bubblingMouseEvents": true, "color": "#2c3e50", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3498db", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(map_078ac0b234d069607c7bcc89adfb3a11);
+        
+    
+        var popup_95c83f95a19f701f00fce993c08eadd5 = L.popup({"maxWidth": "100%"});
+
+        
+            
+                var html_e8b31828b19e5a9819117b0d3bc17ab7 = $(`<div id="html_e8b31828b19e5a9819117b0d3bc17ab7" style="width: 100.0%; height: 100.0%;">04:58 UTC<br>Altitude: 424 km</div>`)[0];
+                popup_95c83f95a19f701f00fce993c08eadd5.setContent(html_e8b31828b19e5a9819117b0d3bc17ab7);
+            
+        
+
+        circle_marker_519cc4d7714b69331c538874578af7be.bindPopup(popup_95c83f95a19f701f00fce993c08eadd5)
+        ;
+
+        
+    
+    
+            var marker_3f35f199e1591499f33d1b386e705694 = L.marker(
+                [51.113245182091674, -167.25227126009923],
+                {}
+            ).addTo(map_078ac0b234d069607c7bcc89adfb3a11);
+        
+    
+            var div_icon_3561aab1b58df44ab8c58f5289d6b103 = L.divIcon({"className": "empty", "html": "\u003cdiv style=\"font-size: 10px; color: #2c3e50; font-weight: bold;\n                                                background: white; padding: 2px 5px; border-radius: 3px;\"\u003e04:58 UTC\u003c/div\u003e"});
+            marker_3f35f199e1591499f33d1b386e705694.setIcon(div_icon_3561aab1b58df44ab8c58f5289d6b103);
+        
+    
+        var popup_4d5439cfa843911e559f73b954d090fc = L.popup({"maxWidth": "100%"});
+
+        
+            
+                var html_655c16f9521a0ad659cd34fb4bd4d233 = $(`<div id="html_655c16f9521a0ad659cd34fb4bd4d233" style="width: 100.0%; height: 100.0%;">04:58 UTC</div>`)[0];
+                popup_4d5439cfa843911e559f73b954d090fc.setContent(html_655c16f9521a0ad659cd34fb4bd4d233);
+            
+        
+
+        marker_3f35f199e1591499f33d1b386e705694.bindPopup(popup_4d5439cfa843911e559f73b954d090fc)
+        ;
+
+        
+    
+    
+            var circle_marker_3d9b2590d15a14357efb718778f42aa8 = L.circleMarker(
+                [-26.331920814841688, -74.48069706507947],
+                {"bubblingMouseEvents": true, "color": "#2c3e50", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3498db", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(map_078ac0b234d069607c7bcc89adfb3a11);
+        
+    
+        var popup_13ecbd6d77ee796e5b852673a5900abd = L.popup({"maxWidth": "100%"});
+
+        
+            
+                var html_8c9af7f8628df927140f375f1d080fec = $(`<div id="html_8c9af7f8628df927140f375f1d080fec" style="width: 100.0%; height: 100.0%;">05:28 UTC<br>Altitude: 425 km</div>`)[0];
+                popup_13ecbd6d77ee796e5b852673a5900abd.setContent(html_8c9af7f8628df927140f375f1d080fec);
+            
+        
+
+        circle_marker_3d9b2590d15a14357efb718778f42aa8.bindPopup(popup_13ecbd6d77ee796e5b852673a5900abd)
+        ;
+
+        
+    
+    
+            var marker_4c703507210ecc3a24bc6c42bd9fb0ca = L.marker(
+                [-26.331920814841688, -74.48069706507947],
+                {}
+            ).addTo(map_078ac0b234d069607c7bcc89adfb3a11);
+        
+    
+            var div_icon_38915457ef260a4ebccc842cb60c57ca = L.divIcon({"className": "empty", "html": "\u003cdiv style=\"font-size: 10px; color: #2c3e50; font-weight: bold;\n                                                background: white; padding: 2px 5px; border-radius: 3px;\"\u003e05:28 UTC\u003c/div\u003e"});
+            marker_4c703507210ecc3a24bc6c42bd9fb0ca.setIcon(div_icon_38915457ef260a4ebccc842cb60c57ca);
+        
+    
+        var popup_287ff950298af99e1bbb305d375ad97f = L.popup({"maxWidth": "100%"});
+
+        
+            
+                var html_8ca43cbb951b47ac506343ca978234c9 = $(`<div id="html_8ca43cbb951b47ac506343ca978234c9" style="width: 100.0%; height: 100.0%;">05:28 UTC</div>`)[0];
+                popup_287ff950298af99e1bbb305d375ad97f.setContent(html_8ca43cbb951b47ac506343ca978234c9);
+            
+        
+
+        marker_4c703507210ecc3a24bc6c42bd9fb0ca.bindPopup(popup_287ff950298af99e1bbb305d375ad97f)
+        ;
+
+        
+    
+    
+            var marker_1fa7f39569ab67f1527e5ba487014f5b = L.marker(
+                [-41.120488735552, -8.2583390291881],
+                {}
+            ).addTo(map_078ac0b234d069607c7bcc89adfb3a11);
+        
+    
+            var icon_74aa3afd20a15c3c4843de4be5c83661 = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "star", "iconColor": "white", "markerColor": "red", "prefix": "fa"}
+            );
+            marker_1fa7f39569ab67f1527e5ba487014f5b.setIcon(icon_74aa3afd20a15c3c4843de4be5c83661);
+        
+    
+        var popup_64f80c2bd495ba1fba116f17397c3b06 = L.popup({"maxWidth": 300});
+
+        
+            
+                var html_b027abca2da9b6965dd8bfdb4e805871 = $(`<div id="html_b027abca2da9b6965dd8bfdb4e805871" style="width: 100.0%; height: 100.0%;"><b>International Space Station</b><br>             Latitude: -41.1205°<br>             Longitude: -8.2583°<br>             Altitude: 432.1 km<br>             Velocity: 27550 km/h<br>             Visibility: eclipsed<br>             Updated: 2025-11-25 02:28:37 UTC             </div>`)[0];
+                popup_64f80c2bd495ba1fba116f17397c3b06.setContent(html_b027abca2da9b6965dd8bfdb4e805871);
+            
+        
+
+        marker_1fa7f39569ab67f1527e5ba487014f5b.bindPopup(popup_64f80c2bd495ba1fba116f17397c3b06)
+        ;
+
+        
+    
+    
+            marker_1fa7f39569ab67f1527e5ba487014f5b.bindTooltip(
+                `<div>
+                     ISS - Current Position
+                 </div>`,
+                {"sticky": true}
+            );
+        
+</script>
+</html>

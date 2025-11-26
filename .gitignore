@@ -1,0 +1,110 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+venv/
+ENV/
+env/
+.venv/
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+*.ipynb_checkpoints/
+
+# IDE / Editor
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.project
+.pydevproject
+.settings/
+
+# OS Generated
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+
+# Project Specific
+*.csv
+!*_sample.csv
+
+# Large data files - shapefiles and geospatial data
+*.shp
+*.shx
+*.dbf
+*.prj
+*.cpg
+*.sbn
+*.sbx
+*.fbn
+*.fbx
+*.ain
+*.aih
+*.ixs
+*.mxs
+*.atx
+*.xml
+!metadata.xml
+*.qix
+
+# TLE satellite data (can be re-downloaded from CelesTrak)
+day18_satellite_tracker/data/
+
+# Large GeoJSON files
+*.geojson
+!*_sample.geojson
+
+# Raster data
+*.tif
+*.tiff
+*.img
+*.jp2
+
+# Global Mangrove Watch data folder (too large for git)
+day25_mangrove_hexagons/01_GMW_001_GlobalMangroveWatch/
+
+# Temporary files
+*.tmp
+*.temp
+*.log
+
+# Build outputs (keep HTML outputs for demo)
+node_modules/
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+
+# Day 24 - excluded from public repo (kept locally for reference)
+day24_say_their_names/
+
+.specstory/
+.cursorindexingignore

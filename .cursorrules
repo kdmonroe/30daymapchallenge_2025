@@ -1,0 +1,56 @@
+# #30DayMapChallenge 2025 - Cursor Rules
+
+## Environment
+
+Always use the `mappy25` conda environment for this project:
+```bash
+conda activate mappy25
+```
+
+## Project Structure
+
+Each day follows this pattern:
+- `dayXX_<theme>/` - Day folder
+  - `dayXX_<theme>.ipynb` - Interactive Jupyter notebook
+  - `generate_maps.py` - Standalone script for HTML generation
+  - `requirements.txt` - Day-specific dependencies
+  - `outputs/` - Generated HTML maps
+
+## Code Patterns
+
+### DuckDB Spatial Initialization
+```python
+import duckdb
+con = duckdb.connect(':memory:')
+con.install_extension('spatial')
+con.load_extension('spatial')
+```
+
+### PyDeck for Standalone HTML
+Use PyDeck (not Kepler.gl or Lonboard) for standalone HTML outputs that work without Jupyter:
+```python
+import pydeck as pdk
+deck = pdk.Deck(layers=[layer], initial_view_state=view_state)
+deck.to_html('output.html', open_browser=False)
+```
+
+### H3 Hexagonal Aggregation
+```python
+import h3
+h3_id = h3.latlng_to_cell(lat, lng, resolution)
+```
+
+## Visualization Preferences
+
+- Use Carto Dark Matter basemap: `https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json`
+- Add legends to HTML files post-generation
+- Include data attribution in legends
+
+## Running Scripts
+
+Always activate the conda environment first:
+```bash
+conda activate mappy25
+python generate_maps.py
+```
+
