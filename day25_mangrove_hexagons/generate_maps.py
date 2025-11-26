@@ -464,7 +464,7 @@ def add_legend_to_html(html_path, year, num_hexagons, total_area):
                 Data: <a href="https://www.globalmangrovewatch.org/" target="_blank" style="color: #8bc34a; text-decoration: none;">Global Mangrove Watch v3</a>
             </div>
             <div style="margin-top: 4px;">
-                <a href="https://github.com/kdmonroe/30daymapchallenge_2025" target="_blank" style="color: #8bc34a; text-decoration: none;">Day 25 • #30DayMapChallenge 2025</a>
+                <a href="https://mybinder.org/v2/gh/kdmonroe/30daymapchallenge_2025/main?urlpath=lab%2Ftree%2Fday25_mangrove_hexagons%2Fday25_mangrove_hexagons.ipynb" target="_blank" style="color: #8bc34a; text-decoration: none;">Day 25</a> • <a href="https://30daymapchallenge.com/" target="_blank" style="color: #8bc34a; text-decoration: none;">#30DayMapChallenge 2025</a>
             </div>
         </div>
     </div>
@@ -535,7 +535,7 @@ def add_change_legend_to_html(html_path, year_old, year_new, merged_data):
                 Data: <a href="https://www.globalmangrovewatch.org/" target="_blank" style="color: #3498db; text-decoration: none;">Global Mangrove Watch v3</a>
             </div>
             <div style="margin-top: 4px; color: #666;">
-                <a href="https://github.com/kdmonroe/30daymapchallenge_2025" target="_blank" style="color: #3498db; text-decoration: none;">Day 25 • #30DayMapChallenge 2025</a>
+                <a href="https://mybinder.org/v2/gh/kdmonroe/30daymapchallenge_2025/main?urlpath=lab%2Ftree%2Fday25_mangrove_hexagons%2Fday25_mangrove_hexagons.ipynb" target="_blank" style="color: #3498db; text-decoration: none;">Day 25</a> • <a href="https://30daymapchallenge.com/" target="_blank" style="color: #3498db; text-decoration: none;">#30DayMapChallenge 2025</a>
             </div>
         </div>
     </div>

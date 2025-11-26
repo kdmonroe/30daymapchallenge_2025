@@ -2,6 +2,12 @@
 
 A collection of interactive map visualizations for the [#30DayMapChallenge](https://30daymapchallenge.com/) — a daily social mapping project held every November.
 
+[![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/kdmonroe/30daymapchallenge_2025/main)
+
+> 🚀 **Live on Binder** — Run these notebooks interactively in your browser without any setup!
+> 
+> 📁 **Portfolio** — Interactive map demonstrations will be featured on my portfolio.
+
 ## Completed Days
 
 | Day | Theme | Description | Tech |
@@ -75,10 +81,23 @@ jupyter lab
 
 ## Run on Binder
 
-Launch Jupyter notebooks directly in the browser:
+Launch Jupyter notebooks directly in the browser — no installation required:
 
-- **Day 17**: [![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/kdmonroe/30daymapchallenge_2025/main?filepath=day17_demographic_map/day17_demographic_map.ipynb)
-- **Day 18**: [![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/kdmonroe/30daymapchallenge_2025/main?filepath=day18_satellite_tracker/day18_satellite_tracker.ipynb)
+| Day | Launch |
+|-----|--------|
+| Day 17: A New Tool | [![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/kdmonroe/30daymapchallenge_2025/main?urlpath=lab%2Ftree%2Fday17_demographic_map%2Fday17_demographic_map.ipynb) |
+| Day 18: Out of This World | [![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/kdmonroe/30daymapchallenge_2025/main?urlpath=lab%2Ftree%2Fday18_satellite_tracker%2Fday18_satellite_tracker.ipynb) |
+| Day 25: Hexagons | [![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/kdmonroe/30daymapchallenge_2025/main?urlpath=lab%2Ftree%2Fday25_mangrove_hexagons%2Fday25_mangrove_hexagons.ipynb) |
+
+> **Note**: First launch may take 2-5 minutes while the environment builds.
+
+---
+
+## Credits
+
+- **[#30DayMapChallenge](https://30daymapchallenge.com/)** created by [@tjukanov](https://twitter.com/tjukanov)
+- Data sources credited in individual notebooks
+- Built with Python, DuckDB, PyDeck, Folium, Skyfield, and H3
 
 ---
 
